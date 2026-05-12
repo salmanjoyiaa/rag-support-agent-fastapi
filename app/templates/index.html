@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="A polished RAG support workspace for uploading knowledge, retrieving grounded answers, and capturing feedback."
+  />
+  <title>Support Atlas | Support Intelligence Workspace</title>
+  <link rel="stylesheet" href="{{ request.url_for('static', path='/styles.css') }}" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+
+  <main class="page-shell">
+    <header class="topbar card">
+      <div class="brand-block">
+        <span class="brand-mark">RAG</span>
+        <div class="brand-copy">
+          <p class="eyebrow">Support intelligence workspace</p>
+          <h1>Support Atlas</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="status-pill" id="service-status">Checking service status...</span>
+        <span class="meta">Version {{ version }} • {{ environment }}</span>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <article class="hero card">
+        <p class="eyebrow">Problem / solution</p>
+        <h2>Turn scattered policy docs into answers your team can trust.</h2>
+        <p class="lede">
+          Support teams lose time hunting across PDFs, notes, and wikis. This workspace turns that clutter into a
+          practical RAG flow: upload knowledge, ask a question, retrieve cited chunks, and collect feedback that
+          improves the system.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#upload" class="button button-primary">Upload knowledge</a>
+          <a href="#chat" class="button button-secondary">Open chat</a>
+        </div>
+
+        <div class="hero-points">
+          <article class="story-card story-card-mini">
+            <span class="story-label">Problem</span>
+            <strong>Disjointed answers slow support agents down.</strong>
+          </article>
+          <article class="story-card story-card-mini accent">
+            <span class="story-label">Practical solution</span>
+            <strong>Grounded replies with source chunks and feedback capture.</strong>
+          </article>
+        </div>
+      </article>
+
+      <aside class="hero-preview card">
+        <div class="panel-header compact">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h3>Simple, visible flow</h3>
+          </div>
+          <span class="panel-badge panel-badge-accent">Live demo</span>
+        </div>
+
+        <div class="workflow-stack">
+          <article class="workflow-step">
+            <span class="workflow-index">01</span>
+            <div>
+              <strong>Upload PDFs and notes</strong>
+              <p>Build the knowledge base from documents your team already uses.</p>
+            </div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">02</span>
+            <div>
+              <strong>Ask a support question</strong>
+              <p>Groq generates an answer from the most relevant retrieved chunks.</p>
+            </div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">03</span>
+            <div>
+              <strong>Review the loop</strong>
+              <p>Feedback and analytics show what users asked for and what they cited.</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace-grid">
+      <aside class="sidebar card" id="upload">
+        <div class="panel-header compact">
+          <div>
+            <p class="eyebrow">Knowledge rail</p>
+            <h3>Upload documents</h3>
+          </div>
+          <span class="panel-badge">PDF or TXT</span>
+        </div>
+
+        <form id="upload-form" class="upload-zone">
+          <input type="file" id="document-file" name="file" accept=".pdf,.txt,.md,text/plain,application/pdf" />
+          <label for="document-file" class="upload-card">
+            <span class="upload-icon">+</span>
+            <strong>Drop a file or click to browse</strong>
+            <small>Index policies, product notes, FAQs, or internal docs.</small>
+          </label>
+          <div class="form-row">
+            <button type="submit" class="button button-primary">Upload and index</button>
+            <span class="form-hint" id="upload-hint">Ready to ingest</span>
+          </div>
+        </form>
+
+        <div class="metric-strip" id="metric-strip">
+          <article class="stat-card">
+            <span class="metric-label">Documents</span>
+            <strong id="metric-documents">0</strong>
+            <small>Uploaded knowledge assets</small>
+          </article>
+          <article class="stat-card">
+            <span class="metric-label">Chunks</span>
+            <strong id="metric-chunks">0</strong>
+            <small>Stored vector segments</small>
+          </article>
+          <article class="stat-card">
+            <span class="metric-label">Feedback</span>
+            <strong id="metric-feedback">0</strong>
+            <small>Human review records</small>
+          </article>
+          <article class="stat-card stat-card-wide">
+            <span class="metric-label">Answer quality</span>
+            <strong id="avg-rating">No ratings yet</strong>
+            <small>Live average from feedback</small>
+          </article>
+        </div>
+
+        <div class="mini-graph card-inset">
+          <div class="mini-graph-header">
+            <span>Knowledge coverage</span>
+            <span class="trend up" id="timeline-summary">0 submissions</span>
+          </div>
+          <div class="bars bars-auto" id="coverage-bars">
+            <span style="height: 12%"></span>
+            <span style="height: 12%"></span>
+            <span style="height: 12%"></span>
+          </div>
+        </div>
+
+        <div class="library-block">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Document library</p>
+              <h3>Recent uploads</h3>
+            </div>
+            <span class="panel-badge panel-badge-accent">Local storage</span>
+          </div>
+
+          <label class="field search-field">
+            <span>Filter documents</span>
+            <input id="library-search" type="search" placeholder="Search by filename or document ID" />
+          </label>
+
+          <div id="document-library" class="library-list">
+            <p class="empty-state">No documents uploaded yet.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace-main">
+        <section class="story-grid">
+          <article class="card story-card problem">
+            <p class="story-label">The problem</p>
+            <h3>People need fast answers, not another search box.</h3>
+            <p>
+              Teams drown in outdated PDFs and long internal docs. When answers are slow or inconsistent, support quality
+              drops and repeated questions pile up.
+            </p>
+          </article>
+
+          <article class="card story-card solution">
+            <p class="story-label">The practical solution</p>
+            <h3>Bring the answer, the source, and the feedback into one loop.</h3>
+            <p>
+              This workspace uploads knowledge, retrieves relevant chunks, generates grounded answers with Groq, and
+              records feedback so the support loop stays visible.
+            </p>
+          </article>
+
+          <article class="card story-card outcome">
+            <p class="story-label">What GitHub visitors see</p>
+            <h3>A product demo that feels real enough to explain itself.</h3>
+            <p>
+              The interface shows the upload rail, searchable library, live metrics, and response cards in a layout that
+              looks good on a README screenshot and still works in practice.
+            </p>
+          </article>
+        </section>
+
+        <section class="analytics-grid">
+          <section class="card panel analytics-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Feedback trends</p>
+                <h3>Recent activity</h3>
+              </div>
+              <span class="panel-badge">Last 7 days</span>
+            </div>
+
+            <div class="mini-graph chart-card">
+              <div class="mini-graph-header">
+                <span>Feedback volume</span>
+                <span class="trend up">Activity is tracked in the sidebar</span>
+              </div>
+              <div class="bars bars-auto" id="feedback-trend-bars">
+                <span style="height: 12%"></span>
+                <span style="height: 12%"></span>
+                <span style="height: 12%"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel analytics-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Source usage</p>
+                <h3>Most cited documents</h3>
+              </div>
+              <span class="panel-badge panel-badge-accent">From feedback</span>
+            </div>
+
+            <div id="source-usage-list" class="usage-list">
+              <p class="empty-state">No feedback sources yet.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="card panel chat-panel" id="chat">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Agent interface</p>
+              <h3>Chat with your knowledge base</h3>
+            </div>
+            <span class="panel-badge panel-badge-accent">Grounded answers</span>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <label class="field">
+              <span>Ask a question</span>
+              <textarea id="question" rows="4" placeholder="What is our refund policy?"></textarea>
+            </label>
+            <div class="chat-controls">
+              <label class="field compact">
+                <span>Top K</span>
+                <input id="top-k" type="number" min="1" max="20" value="3" />
+              </label>
+              <button type="submit" class="button button-primary">Generate answer</button>
+            </div>
+          </form>
+
+          <div class="answer-card" id="answer-card">
+            <div class="answer-head">
+              <span class="result-label">Answer</span>
+              <span class="status-pill status-pill-soft" id="chat-status">Idle</span>
+            </div>
+            <p id="answer-text">Your grounded answer will appear here.</p>
+          </div>
+
+          <div class="sources-block">
+            <div class="sources-head">
+              <h4>Source chunks</h4>
+              <span class="meta" id="source-count">0 sources</span>
+            </div>
+            <div id="sources-list" class="sources-list">
+              <p class="empty-state">Retrieved passages will be shown here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel feedback-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Human feedback</p>
+              <h3>Rate the answer quality</h3>
+            </div>
+            <span class="panel-badge">Closed loop</span>
+          </div>
+
+          <form id="feedback-form" class="feedback-form">
+            <div class="rating-row">
+              <label class="field compact">
+                <span>Rating</span>
+                <select id="rating">
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Good</option>
+                  <option value="3">3 - Okay</option>
+                  <option value="2">2 - Weak</option>
+                  <option value="1">1 - Bad</option>
+                </select>
+              </label>
+
+              <label class="field flex">
+                <span>Comment</span>
+                <input id="comment" type="text" placeholder="What should be improved?" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <button type="submit" class="button button-secondary">Submit feedback</button>
+              <span class="form-hint" id="feedback-hint">Feedback uses the latest answer.</span>
+            </div>
+          </form>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ request.url_for('static', path='/app.js') }}"></script>
+</body>
+</html>
