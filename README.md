@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="Support Atlas" width="800">
+</p>
+
 # Support Atlas
 
 A polished FastAPI RAG workspace for support teams that need grounded answers from uploaded documents, visible source chunks, and a feedback loop that makes the system easier to trust.
