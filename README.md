@@ -2,6 +2,10 @@
 
 A polished FastAPI RAG workspace for support teams that need grounded answers from uploaded documents, visible source chunks, and a feedback loop that makes the system easier to trust.
 
+[![CI/CD](https://github.com/salmanjoyiaa/rag-support-agent-fastapi/actions/workflows/ci.yml/badge.svg)](https://github.com/salmanjoyiaa/rag-support-agent-fastapi/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/salmanjoyiaa/rag-support-agent-fastapi?label=release)](https://github.com/salmanjoyiaa/rag-support-agent-fastapi/releases)
+[![Dockerfile](https://img.shields.io/badge/Dockerfile-included-0db7ed?logo=docker&logoColor=white)](Dockerfile)
+
 ## Problem
 
 Support teams usually work across scattered PDFs, policy notes, internal docs, and wiki pages. That creates three recurring issues:
