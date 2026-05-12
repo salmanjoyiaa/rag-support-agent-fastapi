@@ -162,3 +162,13 @@ Run the Playwright showcase test when you want to regenerate the screenshot gall
 ```bash
 RUN_SHOWCASE=1 pytest tests/e2e/test_showcase.py -q
 ```
+This project demonstrates:
+
+- FastAPI backend architecture
+- RAG pipeline design
+- Document upload and chunking
+- ChromaDB vector search
+- LLM answer generation with source chunks
+- Feedback capture and usage analytics
+- Dockerized local deployment
+- API testing and Playwright showcase automation
