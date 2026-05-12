@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
     groq_api_key: str | None = Field(default=None, alias="GROQ_API_KEY")
-    groq_chat_model: str = Field(default="llama-3.1-70b-versatile", alias="GROQ_CHAT_MODEL")
+    groq_chat_model: str = Field(default="llama-3.3-70b-versatile", alias="GROQ_CHAT_MODEL")
     groq_base_url: str = Field(default="https://api.groq.com/openai/v1", alias="GROQ_BASE_URL")
 
     data_dir: Path = Field(default=Path("data"), alias="DATA_DIR")
